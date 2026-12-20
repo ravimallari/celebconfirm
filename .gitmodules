@@ -1,0 +1,3 @@
+[submodule "celebrity-service"]
+	path = celebrity-service
+	url = https://github.com/ravimallari/celebconfirm-celebrity-service.git
