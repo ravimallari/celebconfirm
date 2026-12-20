@@ -1,17 +1,5 @@
-rmallari@M-DP2HM9Y7VL ~ % api() { echo ">>> $1 http://localhost:8080$2"; curl -s -i -X "$1" "http://localhost:8080$2" "${@:3}"; echo; echo; }
-rmallari@M-DP2HM9Y7VL ~ % api GET /categories                                                                                                
-api POST /celebrities -H 'Content-Type: application/json' -d '{"name":"Priya","city":"Mumbai","baseRatePerHour":50000,"category":{"id":1}}'
-api GET /celebrities/1
-api GET /celebrities/99
-api GET /celebrities/0
-api GET "/celebrities?city=mumbai"
-api PUT /celebrities/1 -H 'Content-Type: application/json' -d '{"name":"Priya S","city":"Pune","baseRatePerHour":60000,"category":{"id":1}}'
-api DELETE /categories/1
-api DELETE /celebrities/1
-api DELETE /categories/1
-api DELETE /categories/99
 >>> GET http://localhost:8080/categories
-HTTP/1.1 200 
+HTTP/1.1 200
 Content-Type: application/json
 Transfer-Encoding: chunked
 Date: Sun, 20 Dec 2026 14:10:36 GMT
@@ -19,7 +7,7 @@ Date: Sun, 20 Dec 2026 14:10:36 GMT
 [{"id":1,"name":"Actor","description":null},{"id":2,"name":"Singer","description":null},{"id":3,"name":"Athlete","description":null},{"id":4,"name":"Influencer","description":null}]
 
 >>> POST http://localhost:8080/celebrities
-HTTP/1.1 201 
+HTTP/1.1 201
 Location: /celebrities/1
 Content-Type: application/json
 Transfer-Encoding: chunked
@@ -28,7 +16,7 @@ Date: Sun, 20 Dec 2026 14:10:36 GMT
 {"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
 
 >>> GET http://localhost:8080/celebrities/1
-HTTP/1.1 200 
+HTTP/1.1 200
 Content-Type: application/json
 Transfer-Encoding: chunked
 Date: Sun, 20 Dec 2026 14:10:36 GMT
@@ -36,14 +24,14 @@ Date: Sun, 20 Dec 2026 14:10:36 GMT
 {"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
 
 >>> GET http://localhost:8080/celebrities/99
-HTTP/1.1 404 
+HTTP/1.1 404
 Content-Length: 0
 Date: Sun, 20 Dec 2026 14:10:36 GMT
 
 
 
 >>> GET http://localhost:8080/celebrities/0
-HTTP/1.1 400 
+HTTP/1.1 400
 Content-Length: 0
 Date: Sun, 20 Dec 2026 14:10:36 GMT
 Connection: close
@@ -51,7 +39,7 @@ Connection: close
 
 
 >>> GET http://localhost:8080/celebrities?city=mumbai
-HTTP/1.1 200 
+HTTP/1.1 200
 Content-Type: application/json
 Transfer-Encoding: chunked
 Date: Sun, 20 Dec 2026 14:10:36 GMT
@@ -59,7 +47,7 @@ Date: Sun, 20 Dec 2026 14:10:36 GMT
 [{"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}]
 
 >>> PUT http://localhost:8080/celebrities/1
-HTTP/1.1 200 
+HTTP/1.1 200
 Content-Type: application/json
 Transfer-Encoding: chunked
 Date: Sun, 20 Dec 2026 14:10:36 GMT
@@ -67,25 +55,25 @@ Date: Sun, 20 Dec 2026 14:10:36 GMT
 {"id":1,"name":"Priya S","bio":null,"city":"Pune","baseRatePerHour":60000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
 
 >>> DELETE http://localhost:8080/categories/1
-HTTP/1.1 409 
+HTTP/1.1 409
 Content-Length: 0
 Date: Sun, 20 Dec 2026 14:10:36 GMT
 
 
 
 >>> DELETE http://localhost:8080/celebrities/1
-HTTP/1.1 204 
+HTTP/1.1 204
 Date: Sun, 20 Dec 2026 14:10:36 GMT
 
 
 
 >>> DELETE http://localhost:8080/categories/1
-HTTP/1.1 204 
+HTTP/1.1 204
 Date: Sun, 20 Dec 2026 14:10:36 GMT
 
 
 
 >>> DELETE http://localhost:8080/categories/99
-HTTP/1.1 404 
+HTTP/1.1 404
 Content-Length: 0
 Date: Sun, 20 Dec 2026 14:10:36 GMT
