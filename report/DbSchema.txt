@@ -1,0 +1,26 @@
+$ mysql -u root celebconfirm_celebrity -e "show tables; describe celebrity; describe celebrity_category;"
+
+Tables_in_celebconfirm_celebrity
+celebrity
+celebrity_category
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+created_at	datetime(6)	YES		NULL	
+last_updated_at	datetime(6)	YES		NULL	
+status	enum('ACTIVE','DELETED')	YES		NULL	
+base_rate_per_hour	double	YES		NULL	
+bio	varchar(1000)	YES		NULL	
+city	varchar(255)	YES		NULL	
+name	varchar(255)	YES		NULL	
+profile_image_url	varchar(255)	YES		NULL	
+category_id	bigint	YES	MUL	NULL	
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+created_at	datetime(6)	YES		NULL	
+last_updated_at	datetime(6)	YES		NULL	
+status	enum('ACTIVE','DELETED')	YES		NULL	
+description	varchar(255)	YES		NULL	
+name	varchar(255)	NO	UNI	NULL	
+
+$ show create table celebrity;
+ERROR at line 1: Unknown command '\G'.

@@ -1,0 +1,131 @@
+>>> GET http://localhost:8080/categories
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:08 GMT
+
+[{"id":1,"name":"Actor","description":null},{"id":2,"name":"Singer","description":null},{"id":3,"name":"Athlete","description":null},{"id":4,"name":"Influencer","description":null}]
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/1
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:08 GMT
+
+{"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/2
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:08 GMT
+
+{"id":2,"name":"Arjun","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/3
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:08 GMT
+
+{"id":3,"name":"Meera","bio":null,"city":"Pune","baseRatePerHour":30000.0,"profileImageUrl":null,"category":{"id":2,"name":"Singer","description":null}}
+
+>>> GET http://localhost:8080/celebrities/1
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
+
+>>> GET http://localhost:8080/celebrities/99
+HTTP/1.1 404
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"timestamp":"2026-12-21T13:10:09.030590Z","status":404,"error":"Not Found","message":"Celebrity 99 not found","path":"/celebrities/99"}
+
+>>> GET http://localhost:8080/celebrities?city=mumbai
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+[{"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}]
+
+>>> GET http://localhost:8080/categories/1/celebrities
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+[{"id":1,"name":"Priya","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}},{"id":2,"name":"Arjun","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}]
+
+>>> GET http://localhost:8080/categories/2/celebrities
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+[{"id":3,"name":"Meera","bio":null,"city":"Pune","baseRatePerHour":30000.0,"profileImageUrl":null,"category":{"id":2,"name":"Singer","description":null}}]
+
+>>> GET http://localhost:8080/categories/99/celebrities
+HTTP/1.1 404
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"timestamp":"2026-12-21T13:10:09.134482Z","status":404,"error":"Not Found","message":"Category 99 not found","path":"/categories/99/celebrities"}
+
+>>> PUT http://localhost:8080/celebrities/1
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"id":1,"name":"Priya S","bio":null,"city":"Pune","baseRatePerHour":60000.0,"profileImageUrl":null,"category":{"id":1,"name":"Actor","description":null}}
+
+>>> PATCH http://localhost:8080/celebrities/1
+HTTP/1.1 405
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"timestamp":"2026-12-21T13:10:09.186763Z","status":405,"error":"Method Not Allowed","message":"Method 'PATCH' is not supported.","path":"/celebrities/1"}
+
+>>> POST http://localhost:8080/categories
+HTTP/1.1 400
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+Connection: close
+
+{"timestamp":"2026-12-21T13:10:09.205306Z","status":400,"error":"Bad Request","message":"Category Actor already exists","path":"/categories"}
+
+>>> DELETE http://localhost:8080/categories/1
+HTTP/1.1 409
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"timestamp":"2026-12-21T13:10:09.225801Z","status":409,"error":"Conflict","message":"Category 1 is still used by celebrities","path":"/categories/1"}
+
+>>> DELETE http://localhost:8080/celebrities/3
+HTTP/1.1 204
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+>>> DELETE http://localhost:8080/categories/2
+HTTP/1.1 204
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+>>> DELETE http://localhost:8080/categories/99
+HTTP/1.1 404
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:10:09 GMT
+
+{"timestamp":"2026-12-21T13:10:09.384984Z","status":404,"error":"Not Found","message":"Category 99 not found","path":"/categories/99"}
