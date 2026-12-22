@@ -1,0 +1,143 @@
+>>> GET http://localhost:8080/categories
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:22 GMT
+
+[{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null},{"id":"24954ff1-bd19-4b1e-b61c-4838aff2a6f3","name":"Athlete","description":null},{"id":"8cf55d31-8afa-4a3d-afd8-bba256f7a6f4","name":"Influencer","description":null},{"id":"f4eec6aa-e832-4e80-ba43-d2807a3b0630","name":"Singer","description":null}]
+
+>>> POST http://localhost:8080/categories
+HTTP/1.1 201
+Location: /categories/888e669b-669b-4154-b535-ad25bbebe655
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:22 GMT
+
+{"id":"888e669b-669b-4154-b535-ad25bbebe655","name":"Host mxyyq4eo","description":null}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/35c799c5-66eb-4c6c-a20b-4ba688606233
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","name":"Priya","email":"priya.mxyyq4eo@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/ea4d35c3-e5ab-4236-9165-ca61e440a601
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"ea4d35c3-e5ab-4236-9165-ca61e440a601","name":"Arjun","email":"arjun.mxyyq4eo@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/7e34214f-ca4f-47fc-98cc-e419721ddb9e
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"7e34214f-ca4f-47fc-98cc-e419721ddb9e","name":"Meera","email":"meera.mxyyq4eo@celeb.com","bio":null,"city":"Pune","baseRatePerHour":30000.0,"profileImageUrl":null,"category":{"id":"888e669b-669b-4154-b535-ad25bbebe655","name":"Host mxyyq4eo","description":null}}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 201
+Location: /marketing-companies/e2c619b0-0b42-47fd-88b6-18a74990ab1e
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"e2c619b0-0b42-47fd-88b6-18a74990ab1e","name":"AdCo","email":"hello.mxyyq4eo@adco.com","industry":"FMCG","website":"https://adco.example"}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 201
+Location: /marketing-companies/a98924ae-69c1-49d3-a106-1218133db66e
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"a98924ae-69c1-49d3-a106-1218133db66e","name":"BrandX","email":"team.mxyyq4eo@brandx.com","industry":"Fashion","website":"https://brandx.example"}
+
+>>> GET http://localhost:8080/celebrities/35c799c5-66eb-4c6c-a20b-4ba688606233
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","name":"Priya","email":"priya.mxyyq4eo@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> GET http://localhost:8080/celebrities/abc
+HTTP/1.1 400
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.049432Z","status":400,"error":"Bad Request","message":"Invalid value in request","path":"/celebrities/abc"}
+
+>>> GET http://localhost:8080/celebrities/3f1c2b9e-1111-4222-8333-444455556666
+HTTP/1.1 404
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.052426Z","status":404,"error":"Not Found","message":"Celebrity 3f1c2b9e-1111-4222-8333-444455556666 not found","path":"/celebrities/3f1c2b9e-1111-4222-8333-444455556666"}
+
+>>> GET http://localhost:8080/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f/celebrities
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+[{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","name":"Priya","email":"priya.mxyyq4eo@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"ea4d35c3-e5ab-4236-9165-ca61e440a601","name":"Arjun","email":"arjun.mxyyq4eo@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}]
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 400
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.063445Z","status":400,"error":"Bad Request","message":"Email priya.mxyyq4eo@celeb.com is already registered","path":"/celebrities"}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 400
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.066128Z","status":400,"error":"Bad Request","message":"Email priya.mxyyq4eo@celeb.com is already registered","path":"/marketing-companies"}
+
+>>> GET http://localhost:8080/marketing-companies?industry=fashion
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+[{"id":"a98924ae-69c1-49d3-a106-1218133db66e","name":"BrandX","email":"team.mxyyq4eo@brandx.com","industry":"Fashion","website":"https://brandx.example"}]
+
+>>> PUT http://localhost:8080/marketing-companies/e2c619b0-0b42-47fd-88b6-18a74990ab1e
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"id":"e2c619b0-0b42-47fd-88b6-18a74990ab1e","name":"AdCo Global","email":"hello.mxyyq4eo@adco.com","industry":"FMCG","website":"https://adco.example"}
+
+>>> GET http://localhost:8080/profiles
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+[{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","type":"CELEBRITY","name":"Priya","email":"priya.mxyyq4eo@celeb.com"},{"id":"7e34214f-ca4f-47fc-98cc-e419721ddb9e","type":"CELEBRITY","name":"Meera","email":"meera.mxyyq4eo@celeb.com"},{"id":"a98924ae-69c1-49d3-a106-1218133db66e","type":"MARKETING_COMPANY","name":"BrandX","email":"team.mxyyq4eo@brandx.com"},{"id":"e2c619b0-0b42-47fd-88b6-18a74990ab1e","type":"MARKETING_COMPANY","name":"AdCo Global","email":"hello.mxyyq4eo@adco.com"},{"id":"ea4d35c3-e5ab-4236-9165-ca61e440a601","type":"CELEBRITY","name":"Arjun","email":"arjun.mxyyq4eo@celeb.com"}]
+
+>>> DELETE http://localhost:8080/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f
+HTTP/1.1 409
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.093858Z","status":409,"error":"Conflict","message":"Category 07a1a3d9-66be-429d-a726-b1db8ee07f5f is still used by celebrities","path":"/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f"}
+
+>>> DELETE http://localhost:8080/marketing-companies/a98924ae-69c1-49d3-a106-1218133db66e
+HTTP/1.1 204
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+>>> GET http://localhost:8080/marketing-companies/a98924ae-69c1-49d3-a106-1218133db66e
+HTTP/1.1 404
+Content-Type: application/json
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+{"timestamp":"2026-12-22T17:13:23.112180Z","status":404,"error":"Not Found","message":"Marketing company a98924ae-69c1-49d3-a106-1218133db66e not found","path":"/marketing-companies/a98924ae-69c1-49d3-a106-1218133db66e"}
+
+>>> DELETE http://localhost:8080/celebrities/7e34214f-ca4f-47fc-98cc-e419721ddb9e
+HTTP/1.1 204
+Date: Tue, 22 Dec 2026 17:13:23 GMT
+
+>>> DELETE http://localhost:8080/categories/888e669b-669b-4154-b535-ad25bbebe655
+HTTP/1.1 204
+Date: Tue, 22 Dec 2026 17:13:23 GMT

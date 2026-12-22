@@ -1,26 +1,62 @@
-$ mysql -u root celebconfirm_celebrity -e "show tables; describe celebrity; describe celebrity_category;"
+$ show tables;
 
 Tables_in_celebconfirm_celebrity
 celebrity
 celebrity_category
+marketing_company
+profile
+
+$ describe profile;
+
 Field	Type	Null	Key	Default	Extra
-id	bigint	NO	PRI	NULL	auto_increment
+id	char(36)	NO	PRI	NULL	
 created_at	datetime(6)	YES		NULL	
 last_updated_at	datetime(6)	YES		NULL	
 status	enum('ACTIVE','DELETED')	YES		NULL	
+email	varchar(255)	NO	UNI	NULL	
+name	varchar(255)	NO		NULL	
+
+$ describe celebrity;
+
+Field	Type	Null	Key	Default	Extra
 base_rate_per_hour	double	YES		NULL	
 bio	varchar(1000)	YES		NULL	
 city	varchar(255)	YES		NULL	
-name	varchar(255)	YES		NULL	
 profile_image_url	varchar(255)	YES		NULL	
-category_id	bigint	YES	MUL	NULL	
+id	char(36)	NO	PRI	NULL	
+category_id	char(36)	YES	MUL	NULL	
+
+$ describe marketing_company;
+
 Field	Type	Null	Key	Default	Extra
-id	bigint	NO	PRI	NULL	auto_increment
+industry	varchar(255)	YES		NULL	
+website	varchar(255)	YES		NULL	
+id	char(36)	NO	PRI	NULL	
+
+$ describe celebrity_category;
+
+Field	Type	Null	Key	Default	Extra
+id	char(36)	NO	PRI	NULL	
 created_at	datetime(6)	YES		NULL	
 last_updated_at	datetime(6)	YES		NULL	
 status	enum('ACTIVE','DELETED')	YES		NULL	
 description	varchar(255)	YES		NULL	
 name	varchar(255)	NO	UNI	NULL	
 
-$ show create table celebrity;
-ERROR at line 1: Unknown command '\G'.
+$ select table_name, column_name, referenced_table_name, referenced_column_name from information_schema.key_column_usage where table_schema='celebconfirm_celebrity' and referenced_table_name is not null;
+
+TABLE_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME	REFERENCED_COLUMN_NAME
+celebrity	category_id	celebrity_category	id
+celebrity	id	profile	id
+marketing_company	id	profile	id
+
+$ select p.id, p.name, p.email, c.city, c.category_id from profile p join celebrity c on c.id = p.id;
+
+id	name	email	city	category_id
+35c799c5-66eb-4c6c-a20b-4ba688606233	Priya	priya.mxyyq4eo@celeb.com	Mumbai	07a1a3d9-66be-429d-a726-b1db8ee07f5f
+ea4d35c3-e5ab-4236-9165-ca61e440a601	Arjun	arjun.mxyyq4eo@celeb.com	Delhi	07a1a3d9-66be-429d-a726-b1db8ee07f5f
+
+$ select p.id, p.name, p.email, m.industry, m.website from profile p join marketing_company m on m.id = p.id;
+
+id	name	email	industry	website
+e2c619b0-0b42-47fd-88b6-18a74990ab1e	AdCo Global	hello.mxyyq4eo@adco.com	FMCG	https://adco.example
