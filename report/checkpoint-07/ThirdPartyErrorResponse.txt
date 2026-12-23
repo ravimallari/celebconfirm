@@ -1,0 +1,62 @@
+Run 1: source=dummyjson, JVM default truststore (TLS inspection proxy certificate not trusted)
+
+>>> GET http://localhost:8080/celebrities/1
+HTTP/1.1 502
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:24:25 GMT
+
+{"timestamp":"2026-12-21T13:24:25.633036Z","status":502,"error":"Bad Gateway","message":"Celebrity source unavailable","path":"/celebrities/1"}
+
+>>> GET http://localhost:8080/celebrities/99999
+HTTP/1.1 502
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:24:25 GMT
+
+{"timestamp":"2026-12-21T13:24:25.756074Z","status":502,"error":"Bad Gateway","message":"Celebrity source unavailable","path":"/celebrities/99999"}
+
+>>> GET http://localhost:8080/categories
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:24:25 GMT
+
+[{"id":1,"name":"Actor","description":null},{"id":3,"name":"Athlete","description":null},{"id":4,"name":"Influencer","description":null},{"id":5,"name":"Singer","description":null}]
+
+Server log for run 1 (not sent to the client):
+ResourceAccessException: I/O error on GET request for "https://dummyjson.com/users/1": (certificate_unknown) PKIX path building failed: SunCertPathBuilderException: unable to find valid certification path to requested target
+
+Run 2: source=dummyjson, JVM using the macOS keychain truststore
+
+>>> GET http://localhost:8080/celebrities/1
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:31:41 GMT
+
+{"id":1,"name":"Emily Johnson","bio":"Sales Manager","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/emilys/128","category":{"id":null,"name":"Influencer","description":null}}
+
+>>> GET http://localhost:8080/celebrities/99999
+HTTP/1.1 404
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:31:41 GMT
+
+{"timestamp":"2026-12-21T13:31:41.464382Z","status":404,"error":"Not Found","message":"Celebrity 99999 not found","path":"/celebrities/99999"}
+
+>>> GET http://localhost:8080/celebrities?city=Phoenix
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:31:42 GMT
+
+[{"id":1,"name":"Emily Johnson","bio":"Sales Manager","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/emilys/128","category":{"id":null,"name":"Influencer","description":null}},{"id":28,"name":"Lily Lee","bio":"Quality Assurance Engineer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/lilyb/128","category":{"id":null,"name":"Influencer","description":null}},{"id":35,"name":"Jack Ward","bio":"Chief Information Officer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/jackw/128","category":{"id":null,"name":"Influencer","description":null}},{"id":44,"name":"Scarlett Wright","bio":"Chief Financial Officer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/scarlettw/128","category":{"id":null,"name":"Influencer","description":null}},{"id":46,"name":"Hannah Robinson","bio":"Technical Support Engineer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/hannahr/128","category":{"id":null,"name":"Influencer","description":null}},{"id":60,"name":"Lillian Simmons","bio":"Legal Counsel","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/lillians/128","category":{"id":null,"name":"Influencer","description":null}},{"id":61,"name":"Mason Pearson","bio":"Developer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/masonpx/128","category":{"id":null,"name":"Influencer","description":null}},{"id":88,"name":"Aubrey Wagner","bio":"Engineer","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/aubreyw/128","category":{"id":null,"name":"Influencer","description":null}},{"id":91,"name":"Levi Hicks","bio":"Software Architect","city":"Phoenix","baseRatePerHour":null,"profileImageUrl":"https://dummyjson.com/icon/levih/128","category":{"id":null,"name":"Influencer","description":null}}]
+
+>>> GET http://localhost:8080/categories
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 13:31:42 GMT
+
+[{"id":1,"name":"Actor","description":null},{"id":3,"name":"Athlete","description":null},{"id":4,"name":"Influencer","description":null},{"id":5,"name":"Singer","description":null}]

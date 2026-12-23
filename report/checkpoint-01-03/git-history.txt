@@ -1,0 +1,18 @@
+$ git log --oneline --graph 965ca6c   (celebrity-service, checkpoints 1-3)
+
+* 965ca6c Add /info endpoint returning application name
+* 18a1d75 Add README
+*   a5319b7 Merge feature/pretty-sql into main (resolve show-sql conflict)
+|\  
+| * 8f074a9 Pretty-print SQL logs
+* |   c459730 Merge feature/quiet-sql into main
+|\ \  
+| |/  
+|/|   
+| * 42ccd05 Disable SQL logging
+|/  
+*   260cdfc Merge feature/ping-endpoint into main
+|\  
+| * f4398aa Add /ping health endpoint
+|/  
+* c702df0 Initial commit: Spring Boot celebrity-service skeleton

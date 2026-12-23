@@ -1,0 +1,315 @@
+>>> GET http://localhost:8080/categories
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null},{"id":"24954ff1-bd19-4b1e-b61c-4838aff2a6f3","name":"Athlete","description":null},{"id":"8cf55d31-8afa-4a3d-afd8-bba256f7a6f4","name":"Influencer","description":null},{"id":"f4eec6aa-e832-4e80-ba43-d2807a3b0630","name":"Singer","description":null}]
+
+>>> POST http://localhost:8080/categories
+HTTP/1.1 201
+Location: /categories/dc67a90e-59bc-455a-8fc5-7bbe08b43ee6
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"dc67a90e-59bc-455a-8fc5-7bbe08b43ee6","name":"Host my0efypm","description":null}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya","email":"priya.my0efypm@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/b8be4bd6-df41-4a13-b401-f3d9b46c050b
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"b8be4bd6-df41-4a13-b401-f3d9b46c050b","name":"Arjun","email":"arjun.my0efypm@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 201
+Location: /celebrities/e924c6aa-7701-45fc-8d3a-fc2072564b07
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"e924c6aa-7701-45fc-8d3a-fc2072564b07","name":"Meera","email":"meera.my0efypm@celeb.com","bio":null,"city":"Pune","baseRatePerHour":30000.0,"profileImageUrl":null,"category":{"id":"dc67a90e-59bc-455a-8fc5-7bbe08b43ee6","name":"Host my0efypm","description":null}}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 201
+Location: /marketing-companies/d9875ec4-839b-4b94-be38-36153c3e6b14
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo","email":"hello.my0efypm@adco.com","industry":"FMCG","website":"https://adco.example","contactPerson":null,"contactPhone":null,"location":null,"description":null,"employeeCount":null}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 201
+Location: /marketing-companies/ae996a46-5514-413a-90b4-d1e3c68d6296
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"ae996a46-5514-413a-90b4-d1e3c68d6296","name":"BrandX","email":"team.my0efypm@brandx.com","industry":"Fashion","website":"https://brandx.example","contactPerson":null,"contactPhone":null,"location":null,"description":null,"employeeCount":null}
+
+>>> GET http://localhost:8080/celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya","email":"priya.my0efypm@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}
+
+>>> GET http://localhost:8080/celebrities/abc
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.044696Z","status":400,"error":"Bad Request","message":"Invalid value in request","path":"/celebrities/abc"}
+
+>>> GET http://localhost:8080/celebrities/3f1c2b9e-1111-4222-8333-444455556666
+HTTP/1.1 404
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.047072Z","status":404,"error":"Not Found","message":"Celebrity 3f1c2b9e-1111-4222-8333-444455556666 not found","path":"/celebrities/3f1c2b9e-1111-4222-8333-444455556666"}
+
+>>> GET http://localhost:8080/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f/celebrities
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","name":"Priya","email":"priya.mxyyq4eo@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya","email":"priya.my0efypm@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"9e330d1e-9f7c-4a6d-b682-d347d9361cb1","name":"Priya","email":"priya.my0efixh@celeb.com","bio":null,"city":"Mumbai","baseRatePerHour":50000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"a55bfb74-8554-4300-9b51-b93284231ef9","name":"Arjun","email":"arjun.my0efixh@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"b8be4bd6-df41-4a13-b401-f3d9b46c050b","name":"Arjun","email":"arjun.my0efypm@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}},{"id":"ea4d35c3-e5ab-4236-9165-ca61e440a601","name":"Arjun","email":"arjun.mxyyq4eo@celeb.com","bio":null,"city":"Delhi","baseRatePerHour":80000.0,"profileImageUrl":null,"category":{"id":"07a1a3d9-66be-429d-a726-b1db8ee07f5f","name":"Actor","description":null}}]
+
+>>> POST http://localhost:8080/celebrities
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.054285Z","status":400,"error":"Bad Request","message":"Email priya.my0efypm@celeb.com is already registered","path":"/celebrities"}
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.056351Z","status":400,"error":"Bad Request","message":"Email priya.my0efypm@celeb.com is already registered","path":"/marketing-companies"}
+
+>>> GET http://localhost:8080/marketing-companies?industry=fashion
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"ae996a46-5514-413a-90b4-d1e3c68d6296","name":"BrandX","email":"team.my0efypm@brandx.com","industry":"Fashion","website":"https://brandx.example","contactPerson":null,"contactPhone":null,"location":null,"description":null,"employeeCount":null}]
+
+>>> PUT http://localhost:8080/marketing-companies/d9875ec4-839b-4b94-be38-36153c3e6b14
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global","email":"hello.my0efypm@adco.com","industry":"FMCG","website":"https://adco.example","contactPerson":null,"contactPhone":null,"location":null,"description":null,"employeeCount":null}
+
+>>> GET http://localhost:8080/profiles
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"35c799c5-66eb-4c6c-a20b-4ba688606233","type":"CELEBRITY","name":"Priya","email":"priya.mxyyq4eo@celeb.com"},{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","type":"CELEBRITY","name":"Priya","email":"priya.my0efypm@celeb.com"},{"id":"43e95801-ab4b-4c7c-8f64-a8b383544112","type":"MARKETING_COMPANY","name":"AdCo Global","email":"hello.my0efixh@adco.com"},{"id":"9e330d1e-9f7c-4a6d-b682-d347d9361cb1","type":"CELEBRITY","name":"Priya","email":"priya.my0efixh@celeb.com"},{"id":"a55bfb74-8554-4300-9b51-b93284231ef9","type":"CELEBRITY","name":"Arjun","email":"arjun.my0efixh@celeb.com"},{"id":"ae996a46-5514-413a-90b4-d1e3c68d6296","type":"MARKETING_COMPANY","name":"BrandX","email":"team.my0efypm@brandx.com"},{"id":"b8be4bd6-df41-4a13-b401-f3d9b46c050b","type":"CELEBRITY","name":"Arjun","email":"arjun.my0efypm@celeb.com"},{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","type":"MARKETING_COMPANY","name":"AdCo Global","email":"hello.my0efypm@adco.com"},{"id":"e2c619b0-0b42-47fd-88b6-18a74990ab1e","type":"MARKETING_COMPANY","name":"AdCo Global","email":"hello.mxyyq4eo@adco.com"},{"id":"e924c6aa-7701-45fc-8d3a-fc2072564b07","type":"CELEBRITY","name":"Meera","email":"meera.my0efypm@celeb.com"},{"id":"ea4d35c3-e5ab-4236-9165-ca61e440a601","type":"CELEBRITY","name":"Arjun","email":"arjun.mxyyq4eo@celeb.com"}]
+
+>>> DELETE http://localhost:8080/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f
+HTTP/1.1 409
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.074692Z","status":409,"error":"Conflict","message":"Category 07a1a3d9-66be-429d-a726-b1db8ee07f5f is still used by celebrities","path":"/categories/07a1a3d9-66be-429d-a726-b1db8ee07f5f"}
+
+>>> DELETE http://localhost:8080/marketing-companies/ae996a46-5514-413a-90b4-d1e3c68d6296
+HTTP/1.1 204
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+>>> GET http://localhost:8080/marketing-companies/ae996a46-5514-413a-90b4-d1e3c68d6296
+HTTP/1.1 404
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.085582Z","status":404,"error":"Not Found","message":"Marketing company ae996a46-5514-413a-90b4-d1e3c68d6296 not found","path":"/marketing-companies/ae996a46-5514-413a-90b4-d1e3c68d6296"}
+
+>>> DELETE http://localhost:8080/celebrities/e924c6aa-7701-45fc-8d3a-fc2072564b07
+HTTP/1.1 204
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+>>> DELETE http://localhost:8080/categories/dc67a90e-59bc-455a-8fc5-7bbe08b43ee6
+HTTP/1.1 204
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 201
+Location: /marketing-companies/cc216166-bff1-4d2e-9600-c20362da2ab3
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne","email":"contact.my0efypm@mediaone.com","industry":"Media","website":"https://mediaone.example","contactPerson":"Ravi","contactPhone":"+91-9000000000","location":"Hyderabad-my0efypm","description":"Ad agency","employeeCount":40}
+
+>>> PUT http://localhost:8080/marketing-companies/cc216166-bff1-4d2e-9600-c20362da2ab3
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne","email":"contact.my0efypm@mediaone.com","industry":"Media","website":"https://mediaone.example","contactPerson":"Ravi","contactPhone":"+91-9000000000","location":"Hyderabad-my0efypm","description":"Ad agency","employeeCount":55}
+
+>>> GET http://localhost:8080/marketing-companies?location=hyderabad-my0efypm
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne","email":"contact.my0efypm@mediaone.com","industry":"Media","website":"https://mediaone.example","contactPerson":"Ravi","contactPhone":"+91-9000000000","location":"Hyderabad-my0efypm","description":"Ad agency","employeeCount":55}]
+
+>>> POST http://localhost:8080/marketing-companies
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.113915Z","status":400,"error":"Bad Request","message":"Employee count must be at least 1","path":"/marketing-companies"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 201
+Location: /bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REQUESTED"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.125649Z","status":400,"error":"Bad Request","message":"Event date is required and must not be in the past","path":"/bookings"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.127437Z","status":400,"error":"Bad Request","message":"Duration must be between 1 and 24 hours","path":"/bookings"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 400
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.130071Z","status":400,"error":"Bad Request","message":"Unknown celebrity 3f1c2b9e-1111-4222-8333-444455556666","path":"/bookings"}
+
+>>> GET http://localhost:8080/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REQUESTED"}
+
+>>> POST http://localhost:8080/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/accept
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"ACCEPTED"}
+
+>>> POST http://localhost:8080/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/accept
+HTTP/1.1 409
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.141897Z","status":409,"error":"Conflict","message":"Booking cannot move from ACCEPTED to ACCEPTED","path":"/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/accept"}
+
+>>> POST http://localhost:8080/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/cancel
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"CANCELLED"}
+
+>>> POST http://localhost:8080/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/reject
+HTTP/1.1 409
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.148696Z","status":409,"error":"Conflict","message":"Booking cannot move from CANCELLED to REJECTED","path":"/bookings/7b5b14b1-1504-444a-9a6a-0007a584fbdb/reject"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 201
+Location: /bookings/4967b477-4f94-480b-a3d0-6acdccc0c30a
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"4967b477-4f94-480b-a3d0-6acdccc0c30a","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-02-01","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REQUESTED"}
+
+>>> POST http://localhost:8080/bookings/4967b477-4f94-480b-a3d0-6acdccc0c30a/reject
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"4967b477-4f94-480b-a3d0-6acdccc0c30a","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-02-01","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REJECTED"}
+
+>>> POST http://localhost:8080/bookings
+HTTP/1.1 201
+Location: /bookings/ec8a1853-ccf4-4d18-9fd2-953c15e05e91
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"ec8a1853-ccf4-4d18-9fd2-953c15e05e91","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne"},"eventDate":"2027-02-11","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REQUESTED"}
+
+>>> POST http://localhost:8080/bookings/ec8a1853-ccf4-4d18-9fd2-953c15e05e91/accept
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"id":"ec8a1853-ccf4-4d18-9fd2-953c15e05e91","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne"},"eventDate":"2027-02-11","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"ACCEPTED"}
+
+>>> GET http://localhost:8080/bookings?status=ACCEPTED
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"ec8a1853-ccf4-4d18-9fd2-953c15e05e91","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne"},"eventDate":"2027-02-11","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"ACCEPTED"}]
+
+>>> GET http://localhost:8080/celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6/bookings?status=ACCEPTED
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"ec8a1853-ccf4-4d18-9fd2-953c15e05e91","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"cc216166-bff1-4d2e-9600-c20362da2ab3","name":"MediaOne"},"eventDate":"2027-02-11","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"ACCEPTED"}]
+
+>>> GET http://localhost:8080/marketing-companies/d9875ec4-839b-4b94-be38-36153c3e6b14/bookings
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"4967b477-4f94-480b-a3d0-6acdccc0c30a","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-02-01","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REJECTED"},{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"CANCELLED"}]
+
+>>> GET http://localhost:8080/celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6/booking-summary
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"status":"REJECTED","total":1},{"status":"CANCELLED","total":1},{"status":"ACCEPTED","total":1}]
+
+>>> GET http://localhost:8080/bookings/between?from=2026-12-23&to=2027-02-06
+HTTP/1.1 200
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+[{"id":"4967b477-4f94-480b-a3d0-6acdccc0c30a","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-02-01","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"REJECTED"},{"id":"7b5b14b1-1504-444a-9a6a-0007a584fbdb","celebrity":{"id":"423bb2aa-95fb-40ec-b2ca-91b6709173c6","name":"Priya"},"marketingCompany":{"id":"d9875ec4-839b-4b94-be38-36153c3e6b14","name":"AdCo Global"},"eventDate":"2027-01-22","startTime":"18:00:00","durationHours":3,"quotedPrice":150000.0,"notes":"Product launch","bookingStatus":"CANCELLED"}]
+
+>>> DELETE http://localhost:8080/celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6
+HTTP/1.1 409
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.224638Z","status":409,"error":"Conflict","message":"Profile 423bb2aa-95fb-40ec-b2ca-91b6709173c6 has bookings and cannot be deleted","path":"/celebrities/423bb2aa-95fb-40ec-b2ca-91b6709173c6"}
+
+>>> DELETE http://localhost:8080/marketing-companies/d9875ec4-839b-4b94-be38-36153c3e6b14
+HTTP/1.1 409
+Content-Type: application/json
+Date: Wed, 23 Dec 2026 17:21:09 GMT
+
+{"timestamp":"2026-12-23T17:21:09.227538Z","status":409,"error":"Conflict","message":"Profile d9875ec4-839b-4b94-be38-36153c3e6b14 has bookings and cannot be deleted","path":"/marketing-companies/d9875ec4-839b-4b94-be38-36153c3e6b14"}
