@@ -1,6 +1,7 @@
 $ show tables;
 
 Tables_in_celebconfirm_celebrity
+booking
 celebrity
 celebrity_category
 marketing_company
@@ -32,6 +33,11 @@ Field	Type	Null	Key	Default	Extra
 industry	varchar(255)	YES		NULL	
 website	varchar(255)	YES		NULL	
 id	char(36)	NO	PRI	NULL	
+contact_person	varchar(255)	YES		NULL	
+contact_phone	varchar(255)	YES		NULL	
+description	varchar(1000)	YES		NULL	
+employee_count	int	YES		NULL	
+location	varchar(255)	YES		NULL	
 
 $ describe celebrity_category;
 
@@ -43,20 +49,35 @@ status	enum('ACTIVE','DELETED')	YES		NULL
 description	varchar(255)	YES		NULL	
 name	varchar(255)	NO	UNI	NULL	
 
+$ describe booking;
+
+Field	Type	Null	Key	Default	Extra
+id	char(36)	NO	PRI	NULL	
+created_at	datetime(6)	YES		NULL	
+last_updated_at	datetime(6)	YES		NULL	
+status	enum('ACTIVE','DELETED')	YES		NULL	
+booking_status	enum('ACCEPTED','CANCELLED','REJECTED','REQUESTED')	YES		NULL	
+duration_hours	int	YES		NULL	
+event_date	date	YES		NULL	
+notes	varchar(1000)	YES		NULL	
+quoted_price	double	YES		NULL	
+start_time	time(6)	YES		NULL	
+celebrity_id	char(36)	NO	MUL	NULL	
+marketing_company_id	char(36)	NO	MUL	NULL	
+
 $ select table_name, column_name, referenced_table_name, referenced_column_name from information_schema.key_column_usage where table_schema='celebconfirm_celebrity' and referenced_table_name is not null;
 
 TABLE_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME	REFERENCED_COLUMN_NAME
+booking	celebrity_id	celebrity	id
+booking	marketing_company_id	marketing_company	id
 celebrity	category_id	celebrity_category	id
 celebrity	id	profile	id
 marketing_company	id	profile	id
 
-$ select p.id, p.name, p.email, c.city, c.category_id from profile p join celebrity c on c.id = p.id;
+$ select c.name as celebrity, m.name as company, b.event_date, b.start_time, b.duration_hours, b.quoted_price, b.booking_status from booking b join profile c on c.id = b.celebrity_id join profile m on m.id = b.marketing_company_id order by b.event_date;
 
-id	name	email	city	category_id
-35c799c5-66eb-4c6c-a20b-4ba688606233	Priya	priya.mxyyq4eo@celeb.com	Mumbai	07a1a3d9-66be-429d-a726-b1db8ee07f5f
-ea4d35c3-e5ab-4236-9165-ca61e440a601	Arjun	arjun.mxyyq4eo@celeb.com	Delhi	07a1a3d9-66be-429d-a726-b1db8ee07f5f
+celebrity	company	event_date	start_time	duration_hours	quoted_price	booking_status
+Priya	AdCo Global	2027-01-22	18:00:00.000000	3	150000	CANCELLED
+Priya	AdCo Global	2027-02-01	18:00:00.000000	3	150000	REJECTED
+Priya	MediaOne	2027-02-11	18:00:00.000000	3	150000	ACCEPTED
 
-$ select p.id, p.name, p.email, m.industry, m.website from profile p join marketing_company m on m.id = p.id;
-
-id	name	email	industry	website
-e2c619b0-0b42-47fd-88b6-18a74990ab1e	AdCo Global	hello.mxyyq4eo@adco.com	FMCG	https://adco.example
